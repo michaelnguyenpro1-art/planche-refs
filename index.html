@@ -151,7 +151,7 @@ async function initStore(){
   if(db&&u){const col=db.collection('data/users/'+await u.id());
    return{async list(){const s=await col.get();return s.docs.map(d=>({...d.data(),id:d.id}))},
     async save(it){await col.doc(it.id).set(it)},async remove(id){await col.doc(id).delete()}}}}catch(e){}
- return{async list(){let a=[];try{a=await (await fetch('data.json')).json()}catch(e){}const l=await local.list();const m=new Map(a.map(x=>[x.id,x]));l.forEach(x=>m.set(x.id,x));return[...m.values()]},save:(it)=>local.save(it),remove:(id)=>local.remove(id)}}
+ return{async list(){let a=[];try{a=await (await fetch('data.json',{cache:'no-cache'})).json()}catch(e){}const l=await local.list();const m=new Map(a.map(x=>[x.id,x]));l.forEach(x=>m.set(x.id,x));return[...m.values()]},save:(it)=>local.save(it),remove:(id)=>local.remove(id)}}
 function shrink(file){return new Promise(res=>{const im=new Image,u=URL.createObjectURL(file);
  im.onload=()=>{const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
