@@ -47,8 +47,8 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 .ls input::placeholder{color:rgba(245,245,247,.5)}
 .lrow{position:absolute;left:0;top:70px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(580px,86vw)}
 .lrow .lb{position:static;transform:none;opacity:1;font-size:12.5px;padding:8px 14px;animation:none}.lrow .lb:hover{transform:none}.lrow .lb i{font-size:11.5px;margin-left:7px}
-#land{background:#000}
-#car.bgm{visibility:hidden;z-index:59;pointer-events:none;cursor:default;inset:-40px;filter:blur(12px) brightness(.95) saturate(1.1)}
+#land{background:rgba(0,0,0,.22)}
+#car.bgm{z-index:59;pointer-events:none;cursor:default;inset:-40px;filter:blur(12px) brightness(.95) saturate(1.1)}
 #car.bgm #cnav,#car.bgm #ccap,#car.bgm #cmode,#car.bgm #cidx{display:none}
 #lbg{position:absolute;inset:-6%;z-index:0;display:grid;grid-template-columns:repeat(var(--lc,8),1fr);gap:10px;filter:blur(11px) saturate(1.2) brightness(.78);transform:scale(1.08);pointer-events:none}
 #lbg img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
@@ -56,7 +56,7 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 #land .lv{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.5) 90%);pointer-events:none}#land[hidden]{display:none}
 #land .lt,#land .lc{position:absolute;top:26px;font-size:13px;font-weight:500;letter-spacing:-.01em;color:rgba(245,245,247,.55);z-index:2}
 #land .lt{left:28px}#land .lc{right:28px}
-#ghost{--ghu:url(assets/ghost.webp);position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none} #ghost .gh{position:absolute;opacity:.62;transform-origin:50% 70%;animation:gbr 4.8s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 66%,transparent 99%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 66%,transparent 99%)} @keyframes gbr{from{transform:translateY(0) scale(1)}to{transform:translateY(-.6vmin) scale(1.012)}} #ghost .gp{position:absolute;inset:0;will-change:transform} #ghost .gi{position:absolute;inset:0;background:var(--ghu) center/100% 100% no-repeat;will-change:transform,opacity} #ghost .gb{-webkit-mask-image:radial-gradient(ellipse 20% 15.5% at 60% 11%,rgba(0,0,0,0) 72%,#000 100%);mask-image:radial-gradient(ellipse 20% 15.5% at 60% 11%,rgba(0,0,0,0) 72%,#000 100%)} #ghost .gd{transform-origin:51% 26%;-webkit-mask-image:radial-gradient(ellipse 20% 15.5% at 60% 11%,#000 72%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 20% 15.5% at 60% 11%,#000 72%,rgba(0,0,0,0) 100%)}  #lring{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2} .lname{position:absolute;left:0;top:-48px;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px);font:600 clamp(20px,3.4vw,40px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;color:#F5F5F7;text-shadow:0 4px 40px rgba(0,0,0,.55);pointer-events:none;animation:lnin 1s cubic-bezier(.22,.61,.36,1) both} @keyframes lry{from{opacity:.5}to{opacity:1}} .lname .leye{width:clamp(46px,6.4vw,74px);height:auto;display:block;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))} .lname .ry{animation:lry 3.2s ease-in-out infinite alternate} @keyframes lnin{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+#lring{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2} .lname{position:absolute;left:0;top:-48px;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px);font:600 clamp(20px,3.4vw,40px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;color:#F5F5F7;text-shadow:0 4px 40px rgba(0,0,0,.55);pointer-events:none;animation:lnin 1s cubic-bezier(.22,.61,.36,1) both} @keyframes lry{from{opacity:.5}to{opacity:1}} .lname .leye{width:clamp(46px,6.4vw,74px);height:auto;display:block;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))} .lname .ry{animation:lry 3.2s ease-in-out infinite alternate} @keyframes lnin{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
 .lb{position:absolute;transform:translate(-50%,-50%);font:500 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.011em;color:#F5F5F7;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:14px 24px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.35);transition:background .35s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .35s;opacity:0;animation:lbin 1s cubic-bezier(.22,.61,.36,1) forwards}
 .lb i{font-style:normal;color:rgba(245,245,247,.45);margin-left:9px;font-size:13px}
 .lb:hover{background:rgba(255,255,255,.16);transform:translate(-50%,-50%) scale(1.04)}
@@ -135,7 +135,7 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 <details style="margin:8px 24px"><summary style="cursor:pointer;color:var(--mute)">Importer une liste de liens</summary><textarea id="bulk" rows="5" placeholder="Collez ici plusieurs liens Instagram (un par ligne ou en bloc)…" style="margin-top:8px"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="bulktag" value="shooting" style="width:160px"><button class="primary" id="bulkb">Importer</button><span id="bulkmsg" style="color:var(--mute)"></span></div></details>
 <div id="grid"></div>
 <div id="modal"><div class="panel" id="panel"></div></div>
-<div id="land"><div id="ghost" aria-hidden="true"></div><div class="lt">Planche de références</div><div class="lc" id="lcount"></div><div id="lring"></div><div id="lnew" hidden><input id="lni" placeholder="Nom de la catégorie" maxlength="30"><button id="lnb">Créer</button></div></div>
+<div id="land"><div class="lt">Planche de références</div><div class="lc" id="lcount"></div><div id="lring"></div><div id="lnew" hidden><input id="lni" placeholder="Nom de la catégorie" maxlength="30"><button id="lnb">Créer</button></div></div>
 <div id="car" hidden><div id="cstage"><div id="cwrap"></div></div><div id="cnav"><button id="chm">‹ Accueil</button><span id="ccat"></span></div><span id="cfil" hidden><button data-fx="packshot">Packshot</button><button data-fx="mannequin">Mannequin</button><button data-fx="out">Outdoor</button><button data-fx="food">Food</button></span><div id="ccap"></div><div id="cmode"><button id="cov" class="on">Overview</button><button id="cix">Index</button></div><div id="cidx" hidden></div><div id="cview"><button data-v="car" class="on" title="Carrousel" aria-label="Carrousel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="1.5"/><path d="M4.5 7v10M19.5 7v10" stroke-linecap="round"/></svg></button><button data-v="grid" title="Grille" aria-label="Grille"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button></div><div id="cgrid" hidden></div></div>
 <div id="space" hidden><div id="sbar"><strong>Espace</strong><span id="scount" style="color:var(--mute)"></span><span style="flex:1"></span><span class="hint">Glisser : se déplacer · molette : zoom · survol : voir la marque · clic : ouvrir</span><button class="chip" id="zm">−</button><button class="chip" id="zp">+</button><button class="chip" id="zf">Tout voir</button><button class="chip" id="zx">Fermer</button></div><div id="sbrands"></div><div id="sview"><div id="sworld"></div></div></div>
 <script>
@@ -374,32 +374,4 @@ async function loadAll(refresh){const s=store||await initStore();store=s;items=(
  if(refresh){render();landBuild();if(!car.hidden&&car.classList.contains('bgm')===false){cBuild();cPaint();cFil();if(cView==='grid')cGrid(1)}}else{render();landOpen();ldrDone()}}
 loadAll();
 $('#rfr').onclick=async()=>{if(rfBusy)return;rfBusy=true;const b=$('#rfr'),n0=items.length;b.classList.add('spin');let msg='';try{await loadAll(true);const d=items.length-n0;msg=d>0?d+' nouvelle'+(d>1?'s':'')+' référence'+(d>1?'s':''):'À jour'}catch(e){msg='Échec de l’actualisation'}b.classList.remove('spin');rfBusy=false;const t=$('#ctoast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'ctoast'}));t.textContent=msg;t.className='on';clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2600)};
-
-
-(function(){const box=document.getElementById('ghost');if(!box)return;
-const A=720/829,HX=.60,HY=.11,PIV=.51,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const g=document.createElement('div'),pr=document.createElement('div'),b=document.createElement('div'),hR=document.createElement('div'),hL=document.createElement('div');
-g.className='gh';pr.className='gp';b.className='gi gb';hR.className='gi gd';hL.className='gi gd';pr.append(b,hL,hR);g.append(pr);box.append(g);
-let L=0,T=0,W=0,H=0,mx=innerWidth*.7,my=innerHeight*.4,last=0,was=false;const cur={x:0,y:0,a:0,s:1,px:0,py:0};
-function lay(){const vh=innerHeight;H=vh*1.06;W=H*A;L=(innerWidth-W)/2;T=-.04*vh;g.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px'}
-lay();addEventListener('resize',lay);
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;last=performance.now()},{passive:true});
-const alive=()=>{const l=document.getElementById('land');return !!l&&!l.hidden&&!l.classList.contains('out')&&!document.hidden};
-let t0=performance.now(),pt=t0;
-function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-pt)/1000);pt=now;
- const on=alive();if(!on){was=false;return}
- if(!was){was=true;g.animate([{opacity:0,filter:'blur(22px)'},{opacity:.62,filter:'blur(0px)'}],{duration:2600,easing:'cubic-bezier(.22,.61,.36,1)'})}
- const idle=now-last>4500,t=(now-t0)/1000,hx=L+HX*W,hy=T+HY*H;
- const tx=idle?hx+innerWidth*.34*Math.sin(t*.23)+innerWidth*.08:mx,ty=idle?hy+innerHeight*.28*Math.sin(t*.31+1):my;
- const dx=clamp((tx-hx)/(innerWidth*.5),-1.4,1.4),dy=clamp((ty-hy)/(innerHeight*.5),-1.2,1.6);
- const k=1-Math.exp(-dt/.16),k2=1-Math.exp(-dt/.7);
- cur.x+=(dx-cur.x)*k;cur.y+=(dy-cur.y)*k;
- const sR=sm(-.1,.1,cur.x),ang=clamp(cur.y*15,-16,20),hs=Math.abs(cur.x)<.25?1:1;
- hR.style.opacity=sR;hL.style.opacity=1-sR;
- const ox=cur.x*1.1,oy=cur.y*.7,u='vmin';
- hR.style.transform='translate('+ox+u+','+oy+u+') rotate('+ang+'deg)';
- hL.style.transform='translate('+ox+u+','+oy+u+') rotate('+(-ang)+'deg) scaleX(-1)';
- cur.px+=(-dx*1.3-cur.px)*k2;cur.py+=(-dy*.8-cur.py)*k2;
- pr.style.transform='translate('+cur.px+'vmin,'+cur.py+'vmin)'}
-requestAnimationFrame(tick)})();
 </script></body></html>
