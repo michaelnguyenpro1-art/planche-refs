@@ -137,6 +137,29 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 <div id="modal"><div class="panel" id="panel"></div></div>
 <div id="land"><div class="lt">Planche de références</div><div class="lc" id="lcount"></div><div id="lring"></div><div id="lnew" hidden><input id="lni" placeholder="Nom de la catégorie" maxlength="30"><button id="lnb">Créer</button></div></div>
 <div id="car" hidden><div id="cstage"><div id="cwrap"></div></div><div id="cnav"><button id="chm">‹ Accueil</button><span id="ccat"></span></div><span id="cfil" hidden><button data-fx="packshot">Packshot</button><button data-fx="mannequin">Mannequin</button><button data-fx="out">Outdoor</button><button data-fx="food">Food</button></span><div id="ccap"></div><div id="cmode"><button id="cov" class="on">Overview</button><button id="cix">Index</button></div><div id="cidx" hidden></div><div id="cview"><button data-v="car" class="on" title="Carrousel" aria-label="Carrousel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="1.5"/><path d="M4.5 7v10M19.5 7v10" stroke-linecap="round"/></svg></button><button data-v="grid" title="Grille" aria-label="Grille"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button></div><div id="cgrid" hidden></div></div>
+<style id="mobcss">
+*{-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{overscroll-behavior:none}
+@media(max-width:700px){
+#cnav{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left))}
+#cview{top:max(12px,env(safe-area-inset-top))}
+#rfr{top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+#cfil{left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 54px);transform:none;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 14px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#cfil::-webkit-scrollbar{display:none}
+#cfil button{flex:none;white-space:nowrap}
+#cgrid{padding:calc(max(12px,env(safe-area-inset-top)) + 58px) 12px max(28px,env(safe-area-inset-bottom));grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+#car:has(#cfil:not([hidden])) #cgrid{padding-top:calc(max(12px,env(safe-area-inset-top)) + 106px)}
+#ccap{left:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+header{padding:14px 16px 10px}header h1{font-size:20px}header>span{flex-wrap:wrap}#sbar .hint{display:none}#sbar .chip{padding:6px 10px}#sbar{padding:10px 12px;gap:6px}
+#pin2{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))!important}
+#pin2 .pb{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:22px}
+#pin2 .px{left:12px;top:12px}
+#pin2 .pi{padding:20px 20px 24px;gap:12px}
+#pin2 .ph{font-size:15px}
+#pin2 h2{font-size:26px}
+}
+@media(max-width:360px){.lt{display:none}.lc{left:16px;right:auto!important}}
+@media(max-width:380px){#cview button{padding:10px 11px}.lrow .lb{padding:7px 12px}}
+</style>
 <div id="space" hidden><div id="sbar"><strong>Espace</strong><span id="scount" style="color:var(--mute)"></span><span style="flex:1"></span><span class="hint">Glisser : se déplacer · molette : zoom · survol : voir la marque · clic : ouvrir</span><button class="chip" id="zm">−</button><button class="chip" id="zp">+</button><button class="chip" id="zf">Tout voir</button><button class="chip" id="zx">Fermer</button></div><div id="sbrands"></div><div id="sview"><div id="sworld"></div></div></div>
 <script>
 const $=s=>document.querySelector(s), SRC=['Instagram','Pinterest','Autre'];
